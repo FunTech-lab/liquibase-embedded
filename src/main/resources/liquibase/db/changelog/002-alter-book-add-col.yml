@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-add-isbn
+      author: you
+      context: dev,prod
+      changes:
+        - addColumn:
+            tableName: book
+            columns:
+              - column:
+            name: isbn
+            type: VARCHAR(32)
+
+      rollback:
+        - dropColumn:
+            tableName: book
+            columnName: isbn

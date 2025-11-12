@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: liquibase/db/changelog/001-create-book.yml
+  - include:
+      file: liquibase/db/changelog/002-alter-book-add-col.yml
