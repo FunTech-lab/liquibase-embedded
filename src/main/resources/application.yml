@@ -1,0 +1,25 @@
+hostnameurl: localhost
+server.port: 6001
+
+spring:
+  application.name: liquibase-embedded
+  datasource:
+    url: jdbc:postgresql://${hostnameurl}:5432/pg_dev
+    username: diya
+    password: Dangu123$
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none # Liquibase manages schema
+    properties:
+      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+  liquibase:
+    change-log: classpath:liquibase/db/changelog/db.changelog-master.yml
+    url: ${spring.datasource.url}
+    user: ${spring.datasource.username}
+    contexts: dev
+    # Set to false if you want to run schema ops only via Maven plugin
+    enabled: false
+    password: ${spring.datasource.password}
+    default-schema: public
+    drop-first: false
